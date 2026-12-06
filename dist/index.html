@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d2e9e6">
+  <meta name="description" content="在可以自由環繞的 3D 學習群島裡，探索七個 AI 實作主題，把好奇連成自己的學習路線。">
+  <title>學習群島｜把好奇，連成一片風景</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d665d'/%3E%3Cpath d='M12 43 32 53 52 43V30L32 20 12 30Z' fill='%23c8df9e'/%3E%3Cpath d='M27 32V13h10v19' fill='%23fff5dc'/%3E%3Cpath d='m23 14 9-7 9 7' fill='%23ef885e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main id="app">
+    <section id="world" aria-label="可拖曳旋轉的 3D 學習群島">
+      <canvas id="scene" tabindex="0" aria-label="3D 群島。拖曳旋轉、滾輪縮放；也可以透過右側學習主題清單探索。"></canvas>
+      <div id="labels" aria-label="島嶼名稱"></div>
+      <div id="loading"><span class="loading-island">⌂</span><b>群島正在甦醒</b><span>讓每一個好奇，都有一個去處。</span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 26 20 35 36 26V18L20 10 4 18Z" fill="currentColor" opacity=".25"/><path d="M16 23V7h8v16M13 8l7-5 7 5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 31q8-5 17 0t17 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><h1>學習群島</h1><span>LEARNING ISLANDS</span></div></div>
+      <div class="intro"><p class="eyebrow">A LITTLE CURIOSITY, A NEW WORLD.</p><h2>把好奇，<br>連成一片風景。</h2><p>一座島，一個新技能。<br>讓每一次探索，都向前一點。</p></div>
+      <nav class="top-controls" aria-label="地圖操作"><button id="home" title="回到全景"><span aria-hidden="true">⌖</span> 全景</button><button id="day-toggle" title="切換日夜" aria-label="切換至夜晚">☼</button><button id="help-open" title="操作說明" aria-label="操作說明">?</button><button id="menu-toggle" aria-label="開啟學習清單" aria-expanded="false">☰</button></nav>
+      <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><path d="m30 9-7 22 7-4 7 4Z" fill="currentColor"/><path d="m30 51 7-22-7 4-7-4Z" opacity=".25" fill="currentColor"/></svg></div>
+      <div class="welcome"><span class="welcome-icon">✦</span><div><b>今天，想在哪座島停留？</b><p>從 AI 啟航港開始你的第一段旅程。</p></div><button id="start" aria-label="探索 AI 啟航港">啟航</button></div>
+      <div class="map-toolbar" role="toolbar" aria-label="場景顯示選項"><button id="rotate-toggle" aria-pressed="false"><span>⟳</span> 自動環繞</button><span class="toolbar-divider"></span><button id="label-toggle" aria-pressed="true"><span>▱</span> 島名</button><button id="connection-toggle" aria-pressed="false"><span>⌁</span> 連結</button><button id="zoom-out" aria-label="縮小">−</button><button id="zoom-in" aria-label="放大">＋</button></div>
+      <div class="map-caption"><span class="live-dot"></span> 自由探索 <span class="caption-divider">/</span><span id="map-hint">拖曳旋轉 · 滾輪縮放</span></div>
+      <span class="map-coordinate" aria-hidden="true">25° N · YOUR NEXT CHAPTER</span>
+    </section>
+    <aside id="sidebar" aria-label="學習探索清單">
+      <div class="sidebar-top"><p class="eyebrow">YOUR LEARNING ATLAS</p><button id="menu-close" aria-label="關閉學習清單">×</button><h2>從一個好奇開始。</h2><p>7 個學習主題，21 個實作任務。<br>選一座島，發現下一個可能。</p><div class="progress-summary"><div class="progress-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle id="progress-arc" cx="22" cy="22" r="18"/></svg><span id="progress-percent">0</span></div><div><b>我的學習足跡</b><span><strong id="completed-count">0</strong> / 21 個任務完成</span></div><button id="journal-open" aria-label="開啟學習手帳">手帳</button></div></div>
+      <div id="index-view"><div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜尋主題、技能或關鍵字…" aria-label="搜尋學習主題"></div><div class="tabs" role="tablist" aria-label="探索方式"><button id="topics-tab" role="tab" aria-selected="true" aria-controls="topics-list">學習主題 <span>07</span></button><button id="routes-tab" role="tab" aria-selected="false" aria-controls="routes-list">推薦航線 <span>03</span></button></div><div id="topics-list" role="tabpanel" aria-labelledby="topics-tab"></div><div id="routes-list" role="tabpanel" aria-labelledby="routes-tab" hidden></div><div id="empty-search" hidden><b>這片海域還沒有結果。</b><p>試試「程式」、「名片」或「設計」。</p></div><div class="side-note"><span>✳</span><p>學習不必是一直線。<br>每座島，都能成為你的起點。</p></div></div>
+      <div id="detail-view" hidden></div>
+      <footer class="sidebar-footer"><span>AI 課程 · 第七堂課</span><span>EXPLORE. MAKE. GROW.</span></footer>
+    </aside>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="help-dialog"><button class="dialog-close" aria-label="關閉操作說明">×</button><p class="eyebrow">WELCOME ABOARD</p><h2>用自己的步調，探索群島。</h2><div class="help-grid"><div><span>⟳</span><b>360° 自由環繞</b><p>按住滑鼠左鍵拖曳，或以單指滑動，從任何角度看見島嶼。</p></div><div><span>⊕</span><b>靠近一點看看</b><p>滾動滑鼠滾輪或雙指縮放。右鍵拖曳、雙指滑動可以平移。</p></div><div><span>⌖</span><b>找到你的學習主題</b><p>點選島嶼、島名或右側清單，鏡頭會帶你前往主題。</p></div><div><span>✓</span><b>留下學習足跡</b><p>完成實作後勾選任務，進度會保存在目前這個瀏覽器。</p></div></div><p class="keyboard-note">鍵盤也能探索：Tab 選取島名與按鈕，Enter 開啟；方向鍵旋轉，＋／− 縮放，Esc 關閉視窗。</p><button class="primary dialog-done">開始探索</button></dialog>
+    <dialog id="journal-dialog"><button class="dialog-close" aria-label="關閉學習手帳">×</button><p class="eyebrow">MY ISLAND JOURNAL</p><h2>每一步，都留下足跡。</h2><p id="journal-summary"></p><div id="journal-content"></div><button id="export-journal" class="primary">下載學習手帳</button><p class="storage-note">進度儲存在此瀏覽器；下載手帳可以保留一份文字紀錄。</p></dialog>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
