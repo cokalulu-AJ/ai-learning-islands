@@ -2,7 +2,9 @@
 
 以 Three.js 製作的 3D AI 學習主題網站，包含七座主題島、中央燈塔、21 個實作任務與三條推薦航線。
 
-公開網站：https://ai-learning-islands-1206.timelessalbatross4.chatgpt.site
+公開網站：https://cokalulu-aj.github.io/ai-learning-islands/
+
+備用公開網址：https://ai-learning-islands-1206.timelessalbatross4.chatgpt.site
 
 ## 互動功能
 
